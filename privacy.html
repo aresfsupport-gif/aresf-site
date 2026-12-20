@@ -34,7 +34,7 @@
     <li><strong>Canvas.</strong> If you connect Canvas, your Canvas feed link stays on your phone, in the iPhone Keychain on app version 0.9.0 and later. Your phone downloads the feed directly from Canvas. Assignments you add, or that are added automatically, are stored as tasks in your account. No AI is used.</li>
     <li><strong>Gmail.</strong> If you connect Gmail, AresF has read-only access and does not send, delete, or change your email. See <a href="#google">Google user data</a> for what is read and stored.</li>
     <li><strong>Outlook.</strong> If you connect Outlook, we store your email address and read-only access tokens. AresF does not currently scan Outlook messages. You can remove access in your Microsoft account.</li>
-    <li><strong>Voice.</strong> Live voice starts when you open Ask. Your audio goes directly from your phone to OpenAI, which also transcribes it. AresF does not save the audio or transcript. On app versions without iPhone speech, typed answers are sent to OpenAI to be spoken, until January 6, 2027.</li>
+    <li><strong>Voice.</strong> Live voice starts when you open Ask. Your audio goes directly from your phone to OpenAI, which also transcribes it. AresF does not save the audio or transcript. In the current version of the app, typed answers are read aloud by an OpenAI voice, so the answer text is sent to OpenAI, until January 6, 2027. Later versions use the iPhone's built-in voice, on the device.</li>
     <li><strong>Notifications.</strong> If you allow notifications, we store a push token, your device platform and when it was last registered. Email alerts go through Expo and Apple with general wording, not the subject or sender. Task reminders are scheduled on your phone.</li>
     <li><strong>App settings.</strong> Most preferences, such as your chosen voice, are stored on your phone.</li>
   </ul>
@@ -69,6 +69,7 @@
   <ul>
     <li><strong>Saving a memory:</strong> its text, your time zone and the current time.</li>
     <li><strong>Typed questions:</strong> your question, time zone and the current time, up to 10 matching memories in full, upcoming events and schedule alerts.</li>
+    <li><strong>Typed answers read aloud:</strong> the answer text, in the current version of the app, until January 6, 2027.</li>
     <li><strong>Live voice:</strong> your audio, time zone, local time and any events looked up.</li>
   </ul>
   <p>"What are my priorities?" is answered on your phone without AI when you tap it or type it.</p>
