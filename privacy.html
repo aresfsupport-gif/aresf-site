@@ -22,7 +22,7 @@
 <main>
   <div class="eyebrow">AresF</div>
   <h1>Privacy Policy</h1>
-  <p class="muted">Effective date: December 20, 2026</p>
+  <p class="muted">Effective date: December 22, 2026</p>
 
   <p>AresF ("AresF", "we", "us") is a personal assistant app for iPhone. This policy explains what information AresF collects, how it is used, who it is shared with, and the choices you have. AresF is currently in private beta.</p>
 
@@ -30,13 +30,31 @@
   <ul>
     <li><strong>Account information.</strong> Your email address and sign-in details, used to create and secure your account. Your name, preferred name, time zone, plan and Gmail sync setting are also stored in your account.</li>
     <li><strong>Content you add.</strong> Memories, tasks, reminders, and questions you type or speak in the app. For each memory, we store your original text plus an AI-generated title, summary, type, date, places, people, tags, amounts and a numerical search index.</li>
-    <li><strong>Calendar.</strong> If you allow calendar access, AresF reads upcoming events on your phone and does not store your calendar on our servers. Common questions you type in Ask, such as what is due or what is next, are answered on your phone. For other typed questions, up to 50 upcoming events (title, times, location, notes and calendar name) pass through our server to OpenAI. In live voice, AresF sends only the events it looks up, at most 5 at a time, without notes.</li>
-    <li><strong>Canvas.</strong> If you connect Canvas, your Canvas feed link stays on your phone, in the iPhone Keychain on app version 0.9.0 and later. Your phone downloads the feed directly from Canvas. Assignments you add, or that are added automatically, are stored as tasks in your account. No AI is used.</li>
+    <li><strong>Calendar.</strong> If you allow calendar access, AresF reads your calendar on your phone. It never changes it, and it does not store it on our servers. Common questions, such as what is due or what is next, are answered on your phone. For other questions, see <a href="#openai">What is sent to OpenAI</a>.</li>
+    <li><strong>Canvas.</strong> If you connect Canvas, your Canvas feed link stays on your phone, in the iPhone Keychain on app version 0.9.0 and later. Your phone downloads the feed directly from Canvas. Assignments you add, or that are added automatically, are stored as tasks in your account, and we keep the IDs of the ones you deleted so they are not added again. Syncing uses no AI. If you ask a question AresF can't answer on your phone, matching tasks, including ones from Canvas, can be sent to OpenAI.</li>
     <li><strong>Gmail.</strong> If you connect Gmail, AresF has read-only access and does not send, delete, or change your email. See <a href="#google">Google user data</a> for what is read and stored.</li>
-    <li><strong>Outlook.</strong> If you connect Outlook, we store your email address and read-only access tokens. AresF does not currently scan Outlook messages. You can remove access in your Microsoft account.</li>
-    <li><strong>Voice.</strong> Live voice starts when you open Ask. Your audio goes directly from your phone to OpenAI, which also transcribes it. AresF does not save the audio or transcript. In the current version of the app, typed answers that came from OpenAI are read aloud by an OpenAI voice, so the answer text is sent to OpenAI, until January 6, 2027. Answers made on your phone are not sent. Later versions use the iPhone's built-in voice, on the device.</li>
-    <li><strong>Notifications.</strong> If you allow notifications, we store a push token, your device platform and when it was last registered. Email alerts go through Expo and Apple with general wording, not the subject or sender. Task reminders are scheduled on your phone.</li>
+    <li><strong>Outlook.</strong> If you connect Outlook, we store your email address and read-only access tokens. AresF does not currently scan Outlook messages, and has no button to disconnect Outlook yet. You can remove access in your Microsoft account; the stored tokens and email address stay in our database until you delete your AresF account.</li>
+    <li><strong>Voice.</strong> AresF uses your microphone to hear your questions. See <a href="#voice">Voice and microphone</a>.</li>
+    <li><strong>Notifications.</strong> If you allow notifications, we store a push token, your device platform and when it was last registered. Reminders, the morning briefing, and Canvas and calendar alerts are made on your phone. They can show task titles, courses, due dates and event titles on your lock screen; a task made from an email can show its subject. You can hide previews in iPhone Settings. Email alerts go through Expo and Apple. They never include the subject or sender, but they can say what kind of email it is, such as a payment or a document to sign.</li>
     <li><strong>App settings.</strong> Most preferences, such as your chosen voice, are stored on your phone.</li>
+    <li><strong>Messages to us.</strong> If you email us or use Send feedback, we receive your email address, your message and the app version, and use them to reply and fix problems.</li>
+  </ul>
+
+  <h2 id="voice">Voice and microphone</h2>
+  <p>This describes version 0.10.0 and later. Earlier versions are covered at the end of the section.</p>
+  <ul>
+    <li><strong>When it listens.</strong> AresF starts listening when you open Ask. It keeps listening on AresF's other screens, with a sign that it is, until you pause or end it or 5 minutes pass without a question. From version 0.10.1, if you allow it (AresF asks once; you can change it in Settings &rarr; Voice), it also keeps listening when you switch apps or lock your iPhone, while iOS shows the microphone indicator.</li>
+    <li><strong>Listen on Home.</strong> This is off unless you say yes. When it is on, AresF listens the whole time its Home screen is open, without the 5-minute limit, and starts again when you return to Home. You can turn it off in Settings &rarr; Voice.</li>
+    <li><strong>On the Ask screen, no name is needed.</strong> Whatever AresF hears there, including people near you, is treated as a question, and its text can be sent to OpenAI if your phone can't answer it. Pause listening if you don't want that. Outside Ask, AresF answers only when it hears its name first, or something that sounds very much like it, unless you turn that off. Right after an answer or a spoken reminder, no name is needed.</li>
+    <li><strong>What it hears without its name,</strong> or something that sounds like it, is not sent anywhere and not stored. The last 80 things heard and said stay in the app's memory until AresF closes or you sign out. In test versions, testers can see them in a voice log, which leaves the phone only if the tester shares it.</li>
+    <li><strong>While AresF answers,</strong> the microphone can stay on if Listen on Home or listening outside the app is on. Your phone then only checks for a word like "stop" or a quick reply. If you called AresF by name and keep talking while it says it is listening, those words count as your question.</li>
+    <li><strong>Your audio stays on your phone.</strong> Speech recognition on your iPhone turns speech into text, and the audio is not saved. The exceptions are listed under "Live voice with your audio" below.</li>
+    <li><strong>Requests.</strong> When you ask for a reminder or a task, your phone works it out without AI and saves it to your account after you say yes. If you ask AresF to remember something and confirm, it is saved as a memory. A request your phone doesn't understand is treated as a question.</li>
+    <li><strong>Evening check-in.</strong> You can tap the microphone and say one line. Your iPhone turns it into text. The microphone turns off when you stop talking, after 90 seconds at most, or when you leave the app. The line is saved as a memory only when you tap Save and finish.</li>
+    <li><strong>Answers</strong> are read aloud by the iPhone's built-in voice, on the phone, and nothing is sent for that.</li>
+    <li><strong>Private voice</strong> (Settings &rarr; Privacy). When it is on, a question your phone can't answer is sent to OpenAI only if you tap to send it. In app versions without the update of December 22, 2026, this applies to spoken questions only; typed ones are still sent.</li>
+    <li><strong>Live voice with your audio.</strong> In versions 0.9.0 and earlier, on iPhones that can't recognize speech on the device (unless Private voice is on), and when you turn on Classic live voice, your audio goes directly from your phone to OpenAI while Ask is open. OpenAI also transcribes it and can speak the answer. AresF does not save the audio or the transcript.</li>
+    <li><strong>Versions 0.9.0 and earlier</strong> also read typed answers that came from OpenAI with an OpenAI voice, so the text of those answers is sent to OpenAI again.</li>
   </ul>
 
   <h2>How AresF uses your information</h2>
@@ -44,15 +62,17 @@
     <li>To provide the app's features: answering your questions, showing what needs your attention, organizing tasks and reminders, and remembering what you asked it to remember.</li>
     <li>To keep the app secure and working, and to fix problems.</li>
   </ul>
+  <p>In test versions, the companion on Home can show short lines from memories you saved in the last week. They are picked and kept on your phone, without AI, and removed when you sign out. Simple rules leave out what sounds painful or private, but they can miss something; you can turn this off on the companion's page.</p>
   <p>AresF does not sell your personal information and does not use it for advertising.</p>
 
   <h2 id="google">Google user data</h2>
   <p>AresF's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-  <p>AresF checks recent messages, and up to a year back in a deep scan. If you turn on automatic sync, it checks about every 15 minutes. Our server retrieves each message and applies fixed rules to the subject, sender, preview and opening text. No AI is used, and Gmail data is not sent to OpenAI.</p>
-  <p>For messages that may need attention, we store the subject, sender, preview (up to 700 characters), message and thread IDs, dates, category, score, reason and status. We do not store the full body. We also store your Gmail address and access tokens.</p>
+  <p>When you scan your inbox, AresF checks recent messages and searches up to a year back for certain phrases, such as "signature required". If you turn on automatic sync, it also checks recent inbox messages about every 15 minutes. Our server retrieves each message and applies fixed rules to the subject, sender, preview and opening text. No AI is used, and Gmail data is not sent to OpenAI. From version 0.10.0, when you ask about your email, your phone searches the items the scan found and shows them on screen.</p>
+  <p>For messages that may need attention, we store the subject, sender, preview (up to 700 characters), message and thread IDs, dates, category (for example bill, school, housing, medical, legal or veterans' benefits), score, reason and status. We do not store the full body. Our server logs record technical details of a scan, such as message IDs, categories, scores and matched phrases, but not the subject, sender or preview. We also store your Gmail address and access tokens.</p>
   <ul>
     <li>Gmail data is used only to provide AresF's user-facing features to you, such as surfacing deadlines and commitments from your email.</li>
     <li>Gmail data is not used for advertising, is not sold, and is not used to train general AI models.</li>
+    <li>Gmail data is transferred only to the providers that run these features for you: Supabase, which stores and processes it, and Expo and Apple, which deliver the general email alerts described above. Otherwise it is transferred only when needed for security purposes or to comply with the law.</li>
     <li>Humans do not read your Gmail data, except with your explicit permission, when needed for security purposes or to comply with the law.</li>
   </ul>
 
@@ -61,24 +81,27 @@
   <ul>
     <li><strong>Supabase</strong>: account sign-in, database storage, and backend processing.</li>
     <li><strong>OpenAI</strong>: AI processing for the features listed below.</li>
-    <li><strong>Apple and Expo</strong>: app delivery and notifications.</li>
+    <li><strong>Apple and Expo</strong>: app delivery, app updates and notifications. When the app checks for updates or registers for notifications, Expo receives a random ID for this installation, the app version and, for notifications, your push token.</li>
   </ul>
   <p>We may also disclose information if required by law.</p>
 
-  <h2>What is sent to OpenAI</h2>
+  <h2 id="openai">What is sent to OpenAI</h2>
   <ul>
     <li><strong>Saving a memory:</strong> its text, your time zone and the current time.</li>
-    <li><strong>Typed questions AresF can't answer on your phone:</strong> your question, time zone and the current time, up to 10 matching memories in full, upcoming events and schedule alerts.</li>
-    <li><strong>Typed answers read aloud:</strong> the text of answers that came from OpenAI, in the current version of the app, until January 6, 2027.</li>
-    <li><strong>Live voice:</strong> your audio, time zone, local time and what AresF looks up to answer you: at most 5 events, 5 tasks (title, course and due date) or 3 memories (text, date and place) at a time.</li>
+    <li><strong>Questions AresF can't answer on your phone, typed or spoken</strong> (version 0.10.0 and later): your question as text, the question and answer just before it, time zone, local time and what AresF looks up to answer: at most 5 events (title, times, place and calendar name, without notes), 5 tasks (title, course and due date) or 3 memories (text, date and place) at a time.</li>
+    <li><strong>A wider search.</strong> This is used when your phone looked for something and found nothing, when you tap to send a question, when the fast connection fails, and for typed questions in versions 0.9.0 and earlier, when Classic live voice is on, and on iPhones that can't recognize speech on the device. OpenAI gets your question, up to 10 matching memories in full and up to 5 schedule alerts, which can include event titles. Your time zone, the current time and up to 50 upcoming events (title, times, place, notes and calendar name) go to our server with the question and may be passed on to OpenAI. Our server does not store the events.</li>
+    <li><strong>Live voice with your audio</strong> (see <a href="#voice">Voice and microphone</a>): your audio, time zone, local time and what AresF looks up, as above. Version 0.9.0 can send up to 50 calendar events at a time, without notes.</li>
+    <li><strong>Answers read aloud:</strong> nothing in the current app. Updates of version 0.10.0 and 0.10.1 from before December 21, 2026 sent the text of answers read in an OpenAI voice, and versions 0.9.0 and earlier still do.</li>
   </ul>
-  <p>Typed questions about your priorities, due dates, calendar and saved memories are answered on your phone without AI when AresF recognises them. AresF counts how many questions were answered with and without AI on your phone; it does not keep the questions in that count.</p>
+  <p>Typed and spoken questions about your priorities, due dates, calendar and saved memories are answered on your phone without AI when AresF recognises them. AresF counts how many questions were answered with and without AI on your phone; it does not keep the questions in that count. Settings &rarr; Privacy &rarr; What left this phone lists the questions and memories sent to OpenAI (the first 300 characters) and about how many events, tasks or memories went with them. A live conversation with your audio is listed without its words. That list is kept only on your phone, holds the last 100 items, and is deleted when you clear it or sign out.</p>
   <p>OpenAI does not use this data to train its models by default. It may keep inputs and outputs for up to 30 days for abuse monitoring, or longer if the law requires. Its service for memories and typed answers can also store responses for 30 days. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI's data controls</a>.</p>
 
   <h2>Data retention and deletion</h2>
   <p>We keep your information while your account is active.</p>
-  <p>You can delete your account in Settings &rarr; Delete account and memories. This deletes your account and the memories, tasks, email items, connection tokens and notification tokens stored in our database. It does not remove AresF from your Google or Microsoft account; do that in those accounts' settings. Some preferences and already scheduled reminders can stay on your phone until you delete the app. Our providers may keep logs for a limited time.</p>
-  <p>You can disconnect Gmail at any time in the app. Disconnecting Gmail deletes AresF's access tokens. Email items already found, and tasks you made from them, stay in your account until you delete your account. You can delete those tasks yourself. You can also revoke AresF's access to your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+  <p>You can delete your account in Settings &rarr; your name &rarr; Delete account and memories. This deletes your account and the memories, tasks, email items, connection tokens and notification tokens stored in our database. It does not remove AresF from your Google or Microsoft account; do that in those accounts' settings. Our providers may keep logs for a limited time.</p>
+  <p>Signing out or deleting your account also cancels scheduled reminders, removes your Canvas link and the list of what was sent to OpenAI from this phone, and stops email alerts to it. If the phone can't reach our server when you sign out, if your sign-in ends by itself, or if the app doesn't have the update of December 22, 2026, reminders or email alerts can continue; you can turn off AresF's notifications in iPhone Settings. Settings and small records, such as your chosen voice and which alerts were shown, stay on the phone until you delete the app. iOS can keep a Canvas link in the Keychain after an app is deleted, so disconnect Canvas or sign out before you delete AresF.</p>
+  <p>You can disconnect Canvas in the app. This removes the feed link and Canvas reminders from your phone. Tasks already made from Canvas stay in your account until you delete them.</p>
+  <p>You can disconnect Gmail at any time in the app. Disconnecting Gmail deletes AresF's access tokens. Email items already found stay in your account until you delete it, even if they are marked as dismissed. A task you make from an email copies its subject, sender and preview, and stays until you delete the task or your account. You can also revoke AresF's access to your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 
   <h2>Security</h2>
   <p>AresF uses encrypted connections and access controls to protect your information. No system is perfectly secure, but we work to protect your data.</p>
